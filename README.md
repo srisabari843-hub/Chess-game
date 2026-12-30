@@ -147,13 +147,16 @@ Some of the challenging parts were:
 There were quite a few situations where one small condition could affect the entire game. Debugging those cases was probably one of the most interesting parts of this project.
 
 ## 📸 Screenshots
-
+## 1. Full Chess Board
 ![Full Chess Board](assests/screenshots/full_screen.png)
 
+## 2. Move History
 ![Move History](assests/screenshots/move_history.png)
 
+## 3. Piece Promotion
 ![Pawn Promotion](assests/screenshots/piece_promotion.png)
 
+## 4. Winning Screen
 ![Winning Screen](assests/screenshots/wins.png)
 
 
