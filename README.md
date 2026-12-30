@@ -1,109 +1,184 @@
-Vennilla JavaScript Chess GAme with Full Rule Engine
-  A fully playable ,single-page chess game built with vanilla HTML,CSS,and JavaScript.
+# ♟️ Vanilla JavaScript Chess Game
+
+A fully playable chess game built using **HTML, CSS and Vanilla JavaScript**. It includes a custom chess rule engine that handles legal moves, special chess rules, check, checkmate and stalemate.
+
+No frameworks, no complicated setup — just open the game and start playing!
+
+## 🎯 About the Project
+
+I wanted to build a chess game where I could understand how the actual rules of chess work behind the scenes, instead of simply creating a board with pieces that move around.
+
+The main goal was to implement the chess logic myself using JavaScript and connect it with an interactive user interface.
+
+It turned out to be more challenging than I expected. A piece moving to an empty square is easy, but making sure every move follows the actual chess rules? That's a different story. 😅
+
+## ✨ Features
+
+- **Complete Piece Movement:** Legal move generation for Pawns, Knights, Bishops, Rooks, Queens and Kings.
+- **Check, Checkmate & Stalemate:** Detects the different game-ending situations.
+- **Castling:** Supports both kingside and queenside castling with the required conditions.
+- **En Passant:** Supports the special pawn capture rule.
+- **Pawn Promotion:** Choose between Queen, Rook, Bishop or Knight when a pawn reaches the opposite end.
+- **Move History:** Displays moves using algebraic chess notation.
+- **Captured Pieces:** Tracks captured pieces for both players.
+- **Undo Move:** Restores the previous game state using saved state snapshots.
+- **Turn Indicator:** Shows whose turn it is.
+- **Live Game Status:** Displays whether the game is in progress, check, checkmate or stalemate.
+- **Custom UI:** Dark and gold themed chessboard with custom styling and animations.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure of the chess game |
+| CSS3 | Styling, layout, board design and animations |
+| JavaScript | Chess logic, game state and user interactions |
+
+The project uses **Vanilla JavaScript**, so there is no need for React or any other JavaScript framework.
+
+## 🧠 How the Chess Engine Works
+
+One of the main parts of this project is the chess rule engine.
+
+Instead of allowing every possible movement directly, the engine first generates possible moves and then checks whether those moves are actually legal.
+
+Here's the basic flow:
+
+1. **Pseudo-Legal Moves:** `getPseudoMoves()` generates possible moves based on each piece's movement rules.
+2. **Attack Detection:** `isAttacked()` and `isInCheck()` check whether a square or king is under attack.
+3. **Legal Move Filtering:** `getLegalMoves()` simulates each possible move on a copied board and removes moves that leave the player's own king in check.
+4. **Checkmate & Stalemate:** `hasAnyLegalMoves()` checks whether the current player has any legal moves.
+5. **Move Notation:** `buildMovesNotation()` converts moves into algebraic notation for the history panel.
+
+This separation makes the chess logic easier to understand and maintain.
+
+## 🏗️ Project Structure
+
+```text
+Chess Game/
+│
+├── index.html
+├── style.css
+├── pieces.js
+├── moves.js
+├── board.js
+└── game.js
+```
+
+### File Responsibilities
+
+- **pieces.js** – Contains piece definitions, the initial board setup and utility functions.
+- **moves.js** – Handles pseudo-legal moves, legal moves, attack detection and chess rule validation.
+- **board.js** – Handles board rendering, DOM updates, game panels and the pawn promotion modal.
+- **game.js** – Manages the game state, user interactions, move execution and undo functionality.
+- **index.html** – Main page structure.
+- **style.css** – Handles the visual appearance of the game.
+
+## ⚙️ Getting Started
+
+You don't need to install any packages or configure a build tool to run this project.
+
+### Prerequisites
+
+- A modern web browser (Chrome, Firefox, Edge or Safari).
+- Git (optional, if you want to clone the repository).
+- Visual Studio Code (optional).
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**2. Open the project folder**
+
+```bash
+cd Chess-Game
+```
+
+**3. Run the game**
+
+You can simply open `index.html` in your browser.
+
+Alternatively, if you're using VS Code:
+
+1. Open the project folder in VS Code.
+2. Install the Live Server extension.
+3. Right-click `index.html`.
+4. Select **Open with Live Server**.
+
+That's it! Your chess game should be ready to play. ♟️
+
+## 🎮 How to Play
+
+1. Click on a piece belonging to the player whose turn it is.
+2. The available legal destination squares will be highlighted.
+3. Click on a highlighted square to move the selected piece.
+4. Click the selected piece again or click an invalid square to deselect it.
+5. When a pawn reaches the opposite end of the board, select a promotion piece from the popup.
+6. Use the **Undo** button to reverse the previous move.
+7. Use **New Game** to start a fresh game.
+
+### Controls
+
+| Action | Control |
+|---|---|
+| Select a piece | Left mouse click |
+| Move a piece | Click a highlighted square |
+| Deselect a piece | Click it again or an invalid square |
+| Undo | Click the Undo button |
+| Restart | Click the New Game button |
+| Promote a pawn | Select a piece from the promotion popup |
+
+## 💡 Challenges & What I Learned
+
+Building this project helped me understand that implementing chess is not just about moving pieces across a board.
+
+Some of the challenging parts were:
+
+- **Legal Move Validation:** Generating possible moves was only the first step. I also had to check whether a move would expose my own king to an attack.
+- **Special Chess Rules:** Castling, en passant and pawn promotion required additional conditions and careful state handling.
+- **Game State Management:** Keeping track of turns, captured pieces, castling rights and en passant eligibility was challenging.
+- **Undo Functionality:** I used state snapshots to restore the board and other game information correctly after undoing a move.
+- **Separating Logic and UI:** Keeping chess rules separate from DOM manipulation made the code easier to organise and maintain.
+
+There were quite a few situations where one small condition could affect the entire game. Debugging those cases was probably one of the most interesting parts of this project.
+
+## 📸 Screenshots
 
 
-Features
-   => full legal Move Generation-Pawns,Knights,Bishops,rooks,Queens,and Kings,all following standard chess rules.
-   => Check,Checkmate & stalemate detection.
-   => Castling (kingside & queenside),with proper rules: king not in check, path not atteched ,path clear.
-   =>EnPassant captures.
-   => Pawn promotion with piece-choice modal (Queen,Rook,Bishop,Knight) 
-   =>Move history panel with algebraic notation.
-   =>Captured piece tracker for both sides
-   => Undo move support (full state snapShot/restore)
-   => Turn indicator and live games status (in Progress/check/checkmate/stalemate)
-   =>elegant dark-gold themed UI with customer board styling and animations
+
+| Chess Board | Move History |
 
 
-Local Setup
-
-  Prerequistites
-
-    1 modern web browser(chrome,firebox,edge,safari)
-    2 git (optional, for cloninh the repository)
-
-  Clone repository
-
-      since the project s built with HTML,CSS,Vanilla Javascript , No installation or build process is required
-
-  Run the project 
-  
-    since this is built in HTML,CS,Vaanilla Javascript,no installation or build process is required
-
-  =>you can run it in either of these ways.
+| Pawn Promotion |
+|---|
 
 
-Optional 1:OPen the HTML File
-   =>Open index.hrml file directly in your browser
-Optional 2:Use VS Code Live Server
-    1) Open the project in Visula Studio code
-    3) Install Live Server Extension if you DOn't already have it.
-    4) right Click index.html.
-    Select open with liver server
+## ⚠️ Current Limitations
 
-  
+The following are limitations documented in the current project description:
 
-Browser Compatibility
-  The project works in the latest version of:
-    Google Chrome
-    Mozilla Firebox
-    microsoft Edge
-    Safari
+- **Move Disambiguation:** The move notation does not yet handle every situation where two identical pieces can legally reach the same square.
+- **Draw Detection:** Threefold repetition and the 50-move rule are not fully implemented.
+- **Resignation and Draw Offers:** Options to resign or offer a draw are not currently included.
+- **Sound Effects:** Move sounds and other audio feedback could improve the experience.
+- **Piece Movement Animations:** More detailed movement animations could make the playing experience better.
 
-Project Structure
+## 🤖 AI Disclosure
 
-Chess BOLD
-  index.html
-  style.css
-  pieces.js
-  Moves.js
-  Board.js
-  Game.js
+Claude was used for debugging.
 
+It was used for limited assistance during debugging, rather than being presented as the creator of the entire project.
 
+## 👨‍💻 Developer
 
-File responsibilities
-   1->eces.js==Defines PIECES,INITIAL_BOARD,and utility  functions like isWhite,pieceColor,copyBoard,toAlgebraic
-   2->moves.js==pure move logic:getPseudoMoves,getLegalMoves,isInCheck,isAttacked,hasAnyLegalMoves,buildMovesNotation
-    3->board.js==All DOM manipulation:rendering cells/pieces,updating panels,showing the promotion modal.
-    4->game.js=orchestrates everything:holds state,handles click,execute,move,undo/redo.
+**SRISABARI S**
 
-The Separation keeps game logic (moves.js) independent of rendering (boards.js),so the rule engine could be reused (eg: for an AI opponent) without touching the UI.
+Built as a project to explore JavaScript, chess algorithms, game logic and interactive web development.
 
-Getting Started
-    1==>clone or download the project Folder.
-    2==>Make Sure all files (index.html,style.css,piece.js,moves.js,board.js,game.js) are in the same directory.
-    3==>Open index.html in any modern browser.
-That's it---the game initializees automatically via initGame() at bottom of game.js
+---
 
-
-How TO Play
-  1==>Click a piece belonging to the current turn's color-legal destination squares are highlighted.
-  2==>click a Highlight square to move there.
-  3==>click the same piece again (or an invalid square) to deselect.
-  4==>when a pawn reaches the back rank,choose a promotion piece from the popup.
-  5==>use UNDO moves to step back one move,or New Game to reset the board.
-
-How to Move The Engine Works
-   1==>getPseudoMoves generate all moves a piece could make based on movement patterns along (ignoring checks).
-   2==> isAttached/isInCheck scan the board to see if a square or king is under attack.
-   3==>getLegalMoves filters pseudo-moves by simulating each one on a board copy and rejecting any that leave the mover's own king in check,it also appends castling moves when condition are met.
-   4==>hasAnyLegalMoves checks every piece of a color to determine checkmate vs stalemate.
-   5==>buildMoveNotation converts a move into standard algebraic notation for the move history panel.
-
-Special Case Handling;
-    =>enPassant Capture eligibility is stored in state.enPassantTarget,which gets set right after a pawn advances two square and its reset to null on every subsequent move.
-    =>castling rights are permanently disabled for a side as soon as its king moves,or as soon as the specific rook on that side moves (or is captured while still on its starting square).
-    => undo functionality relies on strong a full snapshot of the game state-board,turn,castleRights,enpassantTarget,and Captured pieces-right before each move is made,so they previous before each move is made,so the previos state can be restored exactly. 
-
-
-Known Limitations/possible Improvements
-    =>no dismabiguation in notation for two identical pieces that an reach the same square eg:Nbd7.
-    =>No Draw detection for threefold repetition or the 50-move rule.
-    =>no Support for resigning or offering a draw.
-    =>no sound effects/move animation.
-
-Tech Stack/BrowserSupport
-      HTML5 for structure.
-      CSS3(custom properties/variables,grid,FlexBox) for Styling .
-      use JSS for functioning.
+*Thanks for checking out my project! Hope you enjoy playing it. And remember, think twice before moving your queen... lol.* ♟️
