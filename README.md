@@ -148,13 +148,13 @@ There were quite a few situations where one small condition could affect the ent
 
 ## 📸 Screenshots
 
-![Full Chess Board](assets/screenshots/full_screen.png)
+![Full Chess Board](assests/screenshots/full_screen.png)
 
-![Move History](assets/screenshots/move_history.png)
+![Move History](assests/screenshots/move_history.png)
 
-![Pawn Promotion](assets/screenshots/piece_promotion.png)
+![Pawn Promotion](assests/screenshots/piece_promotion.png)
 
-![Winning Screen](assets/screenshots/wins.png)
+![Winning Screen](assests/screenshots/wins.png)
 
 
 
