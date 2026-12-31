@@ -1,4 +1,4 @@
-# ♟️ Vanilla JavaScript Chess Game
+# Vanilla JavaScript Chess Game
 
 This is a chess game where you can play using the normal chess rules. I built this project using HTML, CSS and Vanilla JavaScript. The main  idea was to create a playable chess game with a custome design and implement the actual chess rules using JavaScript.
 
